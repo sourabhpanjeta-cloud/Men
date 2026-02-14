@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .question {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .no-btn {
+            background: #ecf0f1;
+            color: #333;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .no-btn:hover {
+            background: #bdc3c7;
+            transform: scale(0.95);
+        }
+
+        .success-message {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .success-message h2 {
+            color: #e74c3c;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #e74c3c;
+            pointer-events: none;
+        }
+
+        .roses {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Happy valentine day</h1>
+        <p class="subtitle">Today is a special day to celebrate love and affection. You make every day special!</p>
+        
+        <div id="question-section">
+            <p class="question">Will you be my Valentine? 💕</p>
+            <div class="button-container">
+                <button class="yes-btn" onclick="sayYes()">YES</button>
+                <button class="no-btn" onclick="alsoSayYes()">you really think Jaat gone give you another option,this is also YES</button>
+            </div>
+        </div>
+
+        <div class="success-message" id="success">
+            <h2>Yay! You Said YES! 🎉</h2>
+            <div class="roses">🌹 🌹 🌹</div>
+            <p class="subtitle">You've made me the happiest person alive! Let's celebrate this beautiful day together!</p>
+        </div>
+    </div>
+
+    <script>
+        function sayYes() {
+            showSuccess();
+        }
+
+        function alsoSayYes() {
+            showSuccess();
+        }
+
+        function showSuccess() {
+            document.getElementById('question-section').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = ['#e74c3c', '#f39c12', '#2ecc71', '#3498db', '#9b59b6'][Math.floor(Math.random() * 5)];
+                    document.body.appendChild(confetti);
+
+                    let top = 0;
+                    let left = parseFloat(confetti.style.left);
+                    const speed = Math.random() * 3 + 2;
+
+                    const fall = setInterval(() => {
+                        top += speed;
+                        left += (Math.random() - 0.5) * 2;
+                        confetti.style.top = top + 'px';
+                        confetti.style.left = left + 'px';
+
+                        if (top > window.innerHeight) {
+                            clearInterval(fall);
+                            confetti.remove();
+                        }
+                    }, 20);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
